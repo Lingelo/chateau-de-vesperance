@@ -1,13 +1,14 @@
 # Le Château de Vespérance
 
-Une carte vivante qui se déplie dans un canvas : le sceau se brise, le papier se déroule, l'encre trace les murs, puis le château se dresse en relief et ses habitants s'y promènent.
+Une carte de papier plié qui s'ouvre sur les couloirs d'un château endormi, dans un canvas.
 
 **Voir la carte : https://lingelo.github.io/chateau-de-vesperance/**
 
-- Toucher le sceau : ouvrir la carte
-- Glisser un doigt (ou la souris) : déplacer la loupe et révéler l'encre lunaire
+- Tirer sur le papier, ou toucher le sceau : déplier la carte
 - Toucher un habitant : le suivre
+- Glisser : tourner la carte, ou se déplacer une fois zoomé
 - Pincer ou molette : zoomer
-- « Plan-séquence » : lancer la scène filmée
 
-Un seul fichier HTML, sans dépendance. Lieu, personnages, dessins et sons sont des créations originales. `vesperance.mp4` est une version vidéo, sans son.
+La feuille suit la géométrie du pli Miura : 36 panneaux, un seul mouvement. Un fichier HTML, sans dépendance. Lieu, personnages, dessins et sons sont des créations originales.
+
+Version précédente, avec le château en relief et le plan-séquence : [relief.html](https://lingelo.github.io/chateau-de-vesperance/relief.html). `vesperance.mp4` en est la vidéo, sans son.
