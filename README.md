@@ -1,11 +1,12 @@
-# Le Château de Vespérance
+# L'École de Vespérance
 
-Une carte de papier plié qui s'ouvre sur les couloirs d'un château endormi, dans un canvas.
+Une carte de papier plié qui s'ouvre sur une école de magie imaginaire, dans un canvas.
 
 **Voir la carte : https://lingelo.github.io/chateau-de-vesperance/**
 
 - Tirer sur le papier, ou toucher le sceau : déplier la carte
 - Toucher un habitant : le suivre
+- « En classe » : suivre les élèves de cours en cours, au son de la cloche
 - « Invoquer » : faire apparaître une créature magique (il en vient aussi au hasard)
 - Glisser : tourner la carte, ou se déplacer une fois zoomé
 - Pincer ou molette : zoomer
