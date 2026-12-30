@@ -9,6 +9,6 @@ Une carte de papier plié qui s'ouvre sur les couloirs d'un château endormi, da
 - Glisser : tourner la carte, ou se déplacer une fois zoomé
 - Pincer ou molette : zoomer
 
-La feuille suit la géométrie du pli Miura : 36 panneaux, un seul mouvement. Un fichier HTML, sans dépendance. Lieu, personnages, dessins et sons sont des créations originales.
+La feuille s'ouvre en trois plis, l'un après l'autre, sur un vieux papier usé. Un fichier HTML, sans dépendance. Lieu, personnages, dessins et sons sont des créations originales.
 
 Version précédente, avec le château en relief et le plan-séquence : [relief.html](https://lingelo.github.io/chateau-de-vesperance/relief.html). `vesperance.mp4` en est la vidéo, sans son.
