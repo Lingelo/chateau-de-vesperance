@@ -6,6 +6,7 @@ Une carte de papier plié qui s'ouvre sur les couloirs d'un château endormi, da
 
 - Tirer sur le papier, ou toucher le sceau : déplier la carte
 - Toucher un habitant : le suivre
+- « Invoquer » : faire apparaître une créature magique (il en vient aussi au hasard)
 - Glisser : tourner la carte, ou se déplacer une fois zoomé
 - Pincer ou molette : zoomer
 
