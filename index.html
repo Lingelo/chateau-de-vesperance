@@ -174,10 +174,10 @@ function live(dt){for(const w of W){if(w.wait>0)w.wait-=dt;else{w.d+=w.v*dt*w.di
 
 /* ---------- Caméra ---------- */
 let VW,VH,D,Q=1,PX=1,now=0;const fit=()=>{VW=innerWidth;VH=innerHeight;D=Math.min(SMALL?1.75:2,devicePixelRatio||1)*Q;cv.width=VW*D;cv.height=VH*D};addEventListener('resize',fit);fit();
-const HOME={x:0,y:0,z:1,yaw:0,pitch:.5},cam={...HOME,pitch:.3,yaw:-.13},goal={...cam};
+const HOME={x:0,y:0,z:1,yaw:-.52,pitch:.8},SHUTV={yaw:-.36,pitch:.62},cam={...HOME,...SHUTV},goal={...cam};
 let phase='closed',fold=0,rise=0,glowA=0,seal=1,follow=null,sparks=[],M;
 function camera(){const f=ease(clamp(fold/.4)),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch),cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),oy=(1-f)*FY/2;
-  const b=Math.min(VW/(PW*1.06),(VH-(SMALL?130:40))/(PH*.95));PX=b*cam.z*lerp(Math.min(1.7,VH*.62/(FY*b)),1,f);
+  const b=Math.min(VW/((PW*Math.abs(cy)+PH*Math.abs(sy))*1.03),(VH-(SMALL?150:70))/((PW*Math.abs(sy)+PH*Math.abs(cy))*cp+40));PX=b*cam.z*lerp(Math.min(1.7,VH*.62/(FY*b)),1,f);
   M=(x,y,z)=>{x-=cam.x;y-=cam.y+oy;const X=x*cy-y*sy,Y=x*sy+y*cy;return[VW/2+X*PX,VH/2+(Y*cp-z*sp)*PX,Y*sp+z*cp]}}
 const pt=(x,y,z=0)=>M(x-PW/2,y-PH/2,z);
 const setFlat=z=>{const o=pt(0,0,z),a=pt(1,0,z),b=pt(0,1,z);g.setTransform((a[0]-o[0])*D,(a[1]-o[1])*D,(b[0]-o[0])*D,(b[1]-o[1])*D,o[0]*D,o[1]*D)};
@@ -216,11 +216,11 @@ function flag(w,lit){const p=pt(w.x,w.y,10),z=clamp(PX*1.3,.74,1.25)*(lit?1.15:1
 function render(){g.setTransform(D,0,0,D,0,0);g.globalAlpha=1;const bg=g.createRadialGradient(VW/2,VH*.45,0,VW/2,VH*.45,Math.hypot(VW,VH)*.6);bg.addColorStop(0,'#3a2436');bg.addColorStop(1,'#120b17');g.fillStyle=bg;g.fillRect(0,0,VW,VH);
   camera();
   if(fold<1)drawFold();else{
-    setFlat(-14);g.globalAlpha=.35;g.fillStyle='#050208';poly(g,edge);g.fill();setFlat(0);g.globalAlpha=1;g.drawImage(recto,0,0,PW,PH);g.drawImage(page,0,0,PW,PH);
+    setFlat(-14);g.globalAlpha=.35;g.fillStyle='#050208';poly(g,edge);g.fill();g.globalAlpha=1;for(let z=-6;z<0;z+=2){setFlat(z);g.fillStyle=z<-3?'#2c1422':'#6b3a4c';poly(g,edge);g.fill()}setFlat(0);g.globalAlpha=1;g.drawImage(recto,0,0,PW,PH);g.drawImage(page,0,0,PW,PH);
     if(glowA>0){g.globalCompositeOperation='screen';for(const l of lamps)if(l.v>.01)glow(l.x,l.y,l.big?82:46,'#ffb45a',l.v*glowA*(.62+.08*Math.sin(now*8+l.x)));g.globalCompositeOperation='source-over'}
     if(glowA>0)for(const w of W){setFlat(4);glow(w.x,w.y,24,w.col,glowA*.9);g.globalAlpha=glowA;g.fillStyle='#fffbe9';g.beginPath();g.moveTo(w.x,w.y-7);g.quadraticCurveTo(w.x+5,w.y,w.x,w.y+4);g.quadraticCurveTo(w.x-5,w.y,w.x,w.y-7);g.fill()}
     // murs extrudés
-    if(rise>0){const H=20*rise,n=SMALL?5:7;g.globalAlpha=1;for(let i=1;i<n;i++){setFlat(H*i/n);g.drawImage(i<n/2?side2[0]:side,0,0,PW,PH)}setFlat(H);g.drawImage(wall,0,0,PW,PH)}
+    if(rise>0){const H=16*rise,n=SMALL?7:9;g.globalAlpha=1;for(let i=1;i<n;i++){setFlat(H*i/n);g.drawImage(i<n/2?side2[0]:side,0,0,PW,PH)}setFlat(H);g.drawImage(wall,0,0,PW,PH)}
     if(glowA>0){for(const r of rooms){const p=pt((r.x0+r.x1)/2,(r.y0+r.y1)/2,4),s=Math.max(10,Math.min(21,17*PX)),w=(r.x1-r.x0)*PX;g.setTransform(D,0,0,D,p[0]*D,p[1]*D);g.font=`italic ${s}px ${SERIF}`;if(g.measureText(r.n).width>w*1.12)continue;g.textAlign='center';g.globalAlpha=glowA;g.lineWidth=3.5;g.lineJoin='round';g.strokeStyle='#0b2a32e0';g.strokeText(r.n,0,s*.35);g.fillStyle='#e6f4ea';g.fillText(r.n,0,s*.35)}
       for(const w of[...W].sort((a,b)=>a.y-b.y))if(w!==follow)flag(w,false);if(follow)flag(follow,true)}
   }
@@ -261,10 +261,10 @@ document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspe
 const note=(b,t)=>{$('#note b').textContent=b;$('#note span').textContent=t},T0='Le Château de Vespérance';
 const IDLE=()=>note(T0,'Touchez un habitant pour le suivre. Glissez pour tourner, pincez pour zoomer.'),SHUT=()=>note(T0,'Tirez sur le papier pour le déplier, ou touchez le sceau.');SHUT();
 function open_(){if(seal>=1&&!calm)for(let i=0;i<70;i++){const a=Math.random()*TAU,v=50+Math.random()*330;sparks.push({x:VW/2,y:VH/2,vx:v*Math.cos(a),vy:v*Math.sin(a)-50,t:0,l:.6+Math.random()*1.3,r:2+Math.random()*4})}
-  phase='opening';goal.pitch=.55;goal.yaw=0;$('#act').textContent='Replier';note('Le papier s’ouvre','Un pli, puis l’autre, puis le dernier.')}
-function shut(){free();phase='sinking';goal.pitch=.5;goal.yaw=0;$('#act').textContent='Déplier';$('#fol').hidden=true;note('Bonne nuit','Les lampes s’éteignent, les murs rentrent dans le papier.')}
+  phase='opening';goal.pitch=HOME.pitch;goal.yaw=HOME.yaw;$('#act').textContent='Replier';note('Le papier s’ouvre','Un pli, puis l’autre, puis le dernier.')}
+function shut(){free();phase='sinking';$('#act').textContent='Déplier';$('#fol').hidden=true;note('Bonne nuit','Les lampes s’éteignent, les murs rentrent dans le papier.')}
 function free(){follow=null;Object.assign(goal,HOME)}
-const track=w=>{follow=w;goal.z=SMALL?3.6:2.6;goal.pitch=.72;note(w.n,w.say)};
+const track=w=>{follow=w;goal.z=SMALL?3.6:2.6;goal.pitch=.76;note(w.n,w.say)};
 $('#act').onclick=()=>{audio();if(phase==='closed'||phase==='folding')open_();else shut()};
 $('#fol').onclick=()=>track(W[follow?(W.indexOf(follow)+1)%W.length:0]);
 $('#snd').onclick=e=>{sound=!sound;audio();if(master)master.gain.value=sound?1:0;e.target.textContent='Son : '+(sound?'oui':'non');e.target.setAttribute('aria-pressed',sound)};
@@ -277,7 +277,7 @@ function update(dt){now+=dt;const k=calm?4:1,was={fold,seal,rise,inkT};
   if(phase==='rising'){rise=Math.min(1,rise+dt/1.3*k);glowA=clamp((rise-.5)*2);if(rise>=1){phase='open';$('#fol').hidden=false;IDLE()}}
   if(phase==='sinking'){glowA=Math.max(0,glowA-dt*1.5*k);if(glowA<=0)rise=Math.max(0,rise-dt*1.4*k);if(rise<=0){phase='erasing';if(inkT<=0)phase='folding';inkT=Math.min(inkT,INK)}}
   if(phase==='erasing'){inkT-=dt*3.4*k;if(inkT<=0){inkT=0;phase='folding'}drawInk()}
-  if(phase==='folding'){if(fold<.4){goal.pitch=.3;goal.yaw=-.13}fold=Math.max(0,fold-dt/3.4*k);if(fold<=0){seal=Math.min(1,seal+dt*2.5);if(seal>=1){phase='closed';SHUT()}}}
+  if(phase==='folding'){if(fold<.4){Object.assign(goal,SHUTV)}fold=Math.max(0,fold-dt/3.4*k);if(fold<=0){seal=Math.min(1,seal+dt*2.5);if(seal>=1){phase='closed';SHUT()}}}
   sonify(was,dt);
   if(glowA>0)live(dt*(calm?.5:1));if(follow){goal.x=follow.x-PW/2;goal.y=follow.y-PH/2}
   const e=1-Math.exp(-dt*(follow?2.6:4));for(const p in cam)cam[p]+=(goal[p]-cam[p])*e}
@@ -292,7 +292,7 @@ cv.onpointermove=e=>{const o=ps.get(e.pointerId);if(!o)return;const p=[e.clientX
   if(phase!=='open')return;
   if(ps.size===2){const[a,b]=[...ps.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(goal.z*d/pinch);pinch=d}
   else if(moved>8){if(follow){follow=null;IDLE()}if(goal.z>1.25){const c=Math.cos(cam.yaw),s=Math.sin(cam.yaw),X=dx/PX,Y=dy/PX/Math.cos(cam.pitch);goal.x=clamp(goal.x-(X*c+Y*s),-PW/2,PW/2);goal.y=clamp(goal.y-(Y*c-X*s),-PH/2,PH/2)}
-    else{goal.yaw=clamp(goal.yaw-dx*.004,-.9,.9);goal.pitch=clamp(goal.pitch-dy*.004,0,1)}}};
+    else{goal.yaw=clamp(goal.yaw-dx*.004,-1.2,1.2);goal.pitch=clamp(goal.pitch-dy*.004,0,1)}}};
 cv.onpointerup=cv.onpointercancel=e=>{if(!ps.delete(e.pointerId)||ps.size)return;
   if(phase==='pull'){if(pullF>.3)open_();else phase='folding';return}
   if(moved>8||e.type!=='pointerup')return;
